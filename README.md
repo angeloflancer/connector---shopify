@@ -60,3 +60,40 @@ foreman start
 ```
 
 #### Launch the Application from Maestrano Developer Sandbox environment
+
+### Run with Docker
+
+1. Copy the sample configuration and adjust the credentials as needed:
+   ```
+   cp config/application-sample.yml config/application.yml
+   ```
+2. Build the Docker images:
+   ```
+   docker compose build
+   ```
+3. Prepare the development database (runs inside the container):
+   ```
+   docker compose run --rm app bundle exec rails db:setup
+   ```
+4. Start the web app (and Sidekiq worker) with Redis:
+   ```
+   docker compose up
+   ```
+   The Rails UI is available on http://localhost:3000.
+
+Useful commands:
+
+- Run a one-off command inside the app container:
+  ```
+  docker compose run --rm app <command>
+  ```
+- Tail logs for a specific service:
+  ```
+  docker compose logs -f app
+  ```
+- Stop and remove containers, networks, and volumes created by `up`:
+  ```
+  docker compose down
+  ```
+
+Volumes persist the bundle install cache and Redis data between runs. Rebuild with `docker compose build --no-cache` after changing the `Dockerfile` or `Gemfile*`.
